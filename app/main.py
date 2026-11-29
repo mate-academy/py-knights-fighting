@@ -1,3 +1,8 @@
+from app.knight.armour_part import ArmourPart
+from app.knight.weapon import Weapon
+from app.knight.potion import Potion
+from app.knight.effect import Effect
+
 KNIGHTS = {
     "lancelot": {
         "name": "Lancelot",
@@ -86,129 +91,52 @@ KNIGHTS = {
 }
 
 
-def battle(knightsConfig):
-    # BATTLE PREPARATIONS:
+class Knight:
+    def __init__(self, config: dict) -> None:
+        self.name = config["name"]
+        self.power = config["power"]
+        self.hp = config["hp"]
+        self.armour = [ArmourPart(element) for element in config["armour"]]
+        self.weapon = Weapon(config["weapon"])
+        self.potion = Potion(config["potion"]) if config["potion"] else None
+        self.protection = 0
 
-    # lancelot
-    lancelot = knightsConfig["lancelot"]
+    def apply_armour_part(self, armour_part: ArmourPart) -> None:
+        self.protection += armour_part.protection
 
-    # apply armour
-    lancelot["protection"] = 0
-    for a in lancelot["armour"]:
-        lancelot["protection"] += a["protection"]
+    def apply_armour(self) -> None:
+        for armour_part in self.armour:
+            self.apply_armour_part(armour_part)
 
-    # apply weapon
-    lancelot["power"] += lancelot["weapon"]["power"]
+    def apply_weapon(self) -> None:
+        self.power += self.weapon.power
 
-    # apply potion if exist
-    if lancelot["potion"] is not None:
-        if "power" in lancelot["potion"]["effect"]:
-            lancelot["power"] += lancelot["potion"]["effect"]["power"]
+    def apply_effect(self, effect: Effect) -> None:
+        self.power += effect.power
+        self.hp += effect.hp
+        self.protection += effect.protection
 
-        if "protection" in lancelot["potion"]["effect"]:
-            lancelot["protection"] += lancelot["potion"]["effect"]["protection"]
+    def apply_potion(self) -> None:
+        self.apply_effect(self.potion.effect)
 
-        if "hp" in lancelot["potion"]["effect"]:
-            lancelot["hp"] += lancelot["potion"]["effect"]["hp"]
-
-    # arthur
-    arthur = knightsConfig["arthur"]
-
-    # apply armour
-    arthur["protection"] = 0
-    for a in arthur["armour"]:
-        arthur["protection"] += a["protection"]
-
-    # apply weapon
-    arthur["power"] += arthur["weapon"]["power"]
-
-    # apply potion if exist
-    if arthur["potion"] is not None:
-        if "power" in arthur["potion"]["effect"]:
-            arthur["power"] += arthur["potion"]["effect"]["power"]
-
-        if "protection" in arthur["potion"]["effect"]:
-            arthur["protection"] += arthur["potion"]["effect"]["protection"]
-
-        if "hp" in arthur["potion"]["effect"]:
-            arthur["hp"] += arthur["potion"]["effect"]["hp"]
-
-    # mordred
-    mordred = knightsConfig["mordred"]
-
-    # apply armour
-    mordred["protection"] = 0
-    for a in mordred["armour"]:
-        mordred["protection"] += a["protection"]
-
-    # apply weapon
-    mordred["power"] += mordred["weapon"]["power"]
-
-    # apply potion if exist
-    if mordred["potion"] is not None:
-        if "power" in mordred["potion"]["effect"]:
-            mordred["power"] += mordred["potion"]["effect"]["power"]
-
-        if "protection" in mordred["potion"]["effect"]:
-            mordred["protection"] += mordred["potion"]["effect"]["protection"]
-
-        if "hp" in mordred["potion"]["effect"]:
-            mordred["hp"] += mordred["potion"]["effect"]["hp"]
-
-    # red_knight
-    red_knight = knightsConfig["red_knight"]
-
-    # apply armour
-    red_knight["protection"] = 0
-    for a in red_knight["armour"]:
-        red_knight["protection"] += a["protection"]
-
-    # apply weapon
-    red_knight["power"] += red_knight["weapon"]["power"]
-
-    # apply potion if exist
-    if red_knight["potion"] is not None:
-        if "power" in red_knight["potion"]["effect"]:
-            red_knight["power"] += red_knight["potion"]["effect"]["power"]
-
-        if "protection" in red_knight["potion"]["effect"]:
-            red_knight["protection"] += red_knight["potion"]["effect"]["protection"]
-
-        if "hp" in red_knight["potion"]["effect"]:
-            red_knight["hp"] += red_knight["potion"]["effect"]["hp"]
-
-    # -------------------------------------------------------------------------------
-    # BATTLE:
-
-    # 1 Lancelot vs Mordred:
-    lancelot["hp"] -= mordred["power"] - lancelot["protection"]
-    mordred["hp"] -= lancelot["power"] - mordred["protection"]
-
-    # check if someone fell in battle
-    if lancelot["hp"] <= 0:
-        lancelot["hp"] = 0
-
-    if mordred["hp"] <= 0:
-        mordred["hp"] = 0
-
-    # 2 Arthur vs Red Knight:
-    arthur["hp"] -= red_knight["power"] - arthur["protection"]
-    red_knight["hp"] -= arthur["power"] - red_knight["protection"]
-
-    # check if someone fell in battle
-    if arthur["hp"] <= 0:
-        arthur["hp"] = 0
-
-    if red_knight["hp"] <= 0:
-        red_knight["hp"] = 0
-
-    # Return battle results:
-    return {
-        lancelot["name"]: lancelot["hp"],
-        arthur["name"]: arthur["hp"],
-        mordred["name"]: mordred["hp"],
-        red_knight["name"]: red_knight["hp"],
-    }
+    def calculate_stats(self) -> None:
+        self.apply_armour()
+        self.apply_weapon()
+        if self.potion:
+            self.apply_potion()
 
 
-print(battle(KNIGHTS))
+def duel(knight: Knight, knight2: Knight) -> None:
+    knight.calculate_stats()
+    knight2.calculate_stats()
+    knight.hp -= knight2.power - knight.protection
+    knight2.hp -= knight.power - knight2.protection
+    knight.hp = max(knight.hp, 0)
+    knight2.hp = max(knight2.hp, 0)
+
+
+def battle(knights: dict) -> dict:
+    list_of_knights = [Knight(config) for name, config in knights.items()]
+    duel(list_of_knights[0], list_of_knights[2])
+    duel(list_of_knights[1], list_of_knights[3])
+    return {knight.name: knight.hp for knight in list_of_knights}
