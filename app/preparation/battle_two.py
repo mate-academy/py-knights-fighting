@@ -11,8 +11,6 @@ def battle_two(knight_first: fighter.Knight,
         apply.apply_armour(element)
         apply.apply_weapon(element)
         apply.apply_potion(element)
-
-
     knight_first.hp -= knight_second.power - knight_first.protection
     knight_second.hp -= knight_first.power - knight_second.protection
     if knight_first.hp < 0:
