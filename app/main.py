@@ -114,7 +114,3 @@ def battle(knights: dict) -> dict:
         knight_dict["Mordred"].name: knight_dict["Mordred"].hp,
         knight_dict["Red Knight"].name: knight_dict["Red Knight"].hp
     }
-
-
-if __name__ == "__main__":
-    print(battle(KNIGHTS))
