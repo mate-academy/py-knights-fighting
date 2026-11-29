@@ -99,5 +99,6 @@ def battle(knights: dict) -> None:
     total = (battle_two(fighters_list[0], fighters_list[2])
              | battle_two(fighters_list[1], fighters_list[3]))
     sorted_total = {key: total[key] for key in
-                    [fighter.name for fighter in fighters_list] if key in total}
+                    [fighter.name for fighter in fighters_list]
+                    if key in total}
     return sorted_total

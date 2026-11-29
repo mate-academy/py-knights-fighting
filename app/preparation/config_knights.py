@@ -6,7 +6,8 @@ def transform_data(data: dict) -> list:
     for key, value in data.items():
         (knights_list.append
             (
-            fighter.Knight(
+            fighter.Knight
+                (
                 name=value["name"],
                 power=value["power"],
                 hp=value["hp"],
