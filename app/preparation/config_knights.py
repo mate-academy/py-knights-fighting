@@ -1,10 +1,13 @@
 import app.preparation.fighter as fighter
 
+
 def transform_data(data: dict) -> list:
-    knights_list =[]
+    knights_list = []
     for key, value in data.items():
-        knights_list.append(
-            fighter.Knight(
+        (knights_list.append
+            (
+            fighter.Knight
+                (
                 name=value["name"],
                 power=value["power"],
                 hp=value["hp"],
@@ -13,4 +16,5 @@ def transform_data(data: dict) -> list:
                 potion=value["potion"]
                 )
             )
+        )
     return knights_list
