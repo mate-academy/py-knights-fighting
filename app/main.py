@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-# import app.preparation.apply as apply
 from app.preparation.battle_two import battle_two
 import app.preparation.config_knights as config_knights
-# import app.preparation.fighter as fighter
 
 
 knights = {
@@ -94,7 +92,7 @@ knights = {
 }
 
 
-def battle(knights: dict) -> None:
+def battle(knights: dict[str, int]) -> None:
     fighters_list = config_knights.transform_data(knights)
     total = (battle_two(fighters_list[0], fighters_list[2])
              | battle_two(fighters_list[1], fighters_list[3]))

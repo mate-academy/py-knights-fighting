@@ -5,13 +5,13 @@ import app.preparation.fighter as fighter
 
 
 def battle_two(knight_first: fighter.Knight,
-               knight_second: fighter.Knight) -> None:
-    apply.apply_armour(knight_first)
-    apply.apply_weapon(knight_first)
-    apply.apply_potion(knight_first)
-    apply.apply_armour(knight_second)
-    apply.apply_weapon(knight_second)
-    apply.apply_potion(knight_second)
+               knight_second: fighter.Knight) -> dict[str, int]:
+    list_for_apply = [knight_first, knight_second]
+    for element in list_for_apply:
+        apply.apply_armour(element)
+        apply.apply_weapon(element)
+        apply.apply_potion(element)
+
 
     knight_first.hp -= knight_second.power - knight_first.protection
     knight_second.hp -= knight_first.power - knight_second.protection
