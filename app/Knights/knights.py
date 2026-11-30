@@ -41,3 +41,5 @@ class Knight:
 
     def take_damage(self, other_knight: Knight) -> None:
         self.hp -= other_knight.power - self.protection
+        if self.hp < 0:
+            self.hp = 0

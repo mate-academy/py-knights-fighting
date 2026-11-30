@@ -6,7 +6,8 @@ def prepare(knights: list[Knight]) -> None:
         knight.prepare()
 
 
-def fight(first_knight: Knight, second_knight: Knight) -> Knight:
+def fight(first_knight: Knight, second_knight: Knight)\
+        -> tuple[Knight, Knight]:
     damage_to_first = second_knight.power - first_knight.protection
     damage_to_second = first_knight.power - second_knight.protection
     first_knight.hp = max(0, first_knight.hp - damage_to_first)
