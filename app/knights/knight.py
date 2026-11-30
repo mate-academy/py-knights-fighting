@@ -13,7 +13,7 @@ class Knight:
     @classmethod
     def from_config(cls, config: dict[str, Any]) -> Knight:
         knight = cls(config["name"], config["hp"], config["power"])
-        knight._apply_armour(config["armour"])
+        knight._apply_armour(config.get("armour", []))
         knight._apply_weapon(config["weapon"])
         knight._apply_potion(config["potion"])
         return knight
