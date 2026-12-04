@@ -15,5 +15,8 @@ def fight(
     if second_knight.hp <= 0:
         second_knight.hp = 0
 
-    update_history(knight=first_knight)
-    update_history(knight=second_knight)
+    for current_knight in [
+        first_knight,
+        second_knight
+    ]:
+        update_history(current_knight)
