@@ -3,28 +3,28 @@ class Knight:
         self,
         specifications: dict
     ) -> None:
-        copy_specifications = specifications.copy()
-        copy_specifications["protection"] = 0
+        copy_specs = specifications.copy()
+        copy_specs["protection"] = 0
 
-        for armor in copy_specifications["armour"]:
-            copy_specifications["protection"] += armor["protection"]
+        for armor in copy_specs["armour"]:
+            copy_specs["protection"] += armor["protection"]
 
-        copy_specifications["power"] += copy_specifications["weapon"]["power"]
+        copy_specs["power"] += copy_specs["weapon"]["power"]
 
-        if copy_specifications["potion"] is not None:
-            if "power" in copy_specifications["potion"]["effect"]:
-                point_power = copy_specifications["potion"]["effect"]["power"]
-                copy_specifications["power"] += point_power
+        if copy_specs["potion"] is not None:
+            if "power" in copy_specs["potion"]["effect"]:
+                point_power = copy_specs["potion"]["effect"]["power"]
+                copy_specs["power"] += point_power
 
-            if "protection" in copy_specifications["potion"]["effect"]:
-                point_prot = copy_specifications["potion"]["effect"]["protection"]
-                copy_specifications["protection"] += point_prot
+            if "protection" in copy_specs["potion"]["effect"]:
+                point_prot = copy_specs["potion"]["effect"]["protection"]
+                copy_specs["protection"] += point_prot
 
-            if "hp" in copy_specifications["potion"]["effect"]:
-                point_hp = copy_specifications["potion"]["effect"]["hp"]
-                copy_specifications["hp"] += point_hp
+            if "hp" in copy_specs["potion"]["effect"]:
+                point_hp = copy_specs["potion"]["effect"]["hp"]
+                copy_specs["hp"] += point_hp
 
-        self.name = copy_specifications["name"]
-        self.hp = copy_specifications["hp"]
-        self.power = copy_specifications["power"]
-        self.protection = copy_specifications["protection"]
+        self.name = copy_specs["name"]
+        self.hp = copy_specs["hp"]
+        self.power = copy_specs["power"]
+        self.protection = copy_specs["protection"]
