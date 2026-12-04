@@ -1,5 +1,5 @@
 from app.knights.knight import Knight
-from app.fights.history_of_battles import check_history
+from app.fights.history_of_fights import check_history
 from app.fights.fight import fight
 
 
@@ -92,33 +92,15 @@ KNIGHTS = {
 
 
 def battle(knights_config: dict) -> dict:
-    lancelot = Knight(
-        specifications=knights_config["lancelot"]
-    )
+    knights = {
+        name: Knight(specifications=specs)
+        for name, specs in knights_config.items()
+    }
 
-    arthur = Knight(
-        specifications=knights_config["arthur"]
-    )
-
-    mordred = Knight(
-        specifications=knights_config["mordred"]
-    )
-
-    red_knight = Knight(
-        specifications=knights_config["red_knight"]
-    )
-
-    fight(
-        first_knight=lancelot,
-        second_knight=mordred
-    )
-
-    fight(
-        first_knight=arthur,
-        second_knight=red_knight
-    )
+    for first, second in [
+        ("lancelot", "mordred"),
+        ("arthur", "red_knight")
+    ]:
+        fight(knights[first], knights[second])
 
     return check_history()
-
-
-print(battle(KNIGHTS))

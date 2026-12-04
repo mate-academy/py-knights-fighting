@@ -1,11 +1,11 @@
 from app.knights.knight import Knight
-from app.fights.history_of_battles import update_history
+from app.fights.history_of_fights import update_history
 
 
 def fight(
     first_knight: Knight,
     second_knight: Knight
-) -> dict:
+) -> None:
     first_knight.hp -= second_knight.power - first_knight.protection
     second_knight.hp -= first_knight.power - second_knight.protection
 
