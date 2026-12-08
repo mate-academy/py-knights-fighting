@@ -1,20 +1,21 @@
-from app.config.knights_data import KNIGHTS
 from app.models.knight import Knight
-from app.services.arena import BattleArena
 
 
-def battle(knights_config: dict = KNIGHTS) -> dict[str, int]:
-    lancelot = Knight.from_dict(knights_config["lancelot"])
-    mordred = Knight.from_dict(knights_config["mordred"])
-    arthur = Knight.from_dict(knights_config["arthur"])
-    red_knight = Knight.from_dict(knights_config["red_knight"])
-
-    arena = BattleArena()
-    return arena.run_tournament([
-        (lancelot, mordred),
-        (arthur, red_knight),
-    ])
+def fight(first_knight: Knight, second_knight: Knight) -> None:
+    first_knight.take_damage(second_knight.power)
+    second_knight.take_damage(first_knight.power)
 
 
-if __name__ == "__main__":
-    print(battle())
+def battle(knights_config: dict) -> dict[str, int]:
+    knights = {
+        key: Knight.from_dict(knight_data)
+        for key, knight_data in knights_config.items()
+    }
+
+    fight(knights["lancelot"], knights["mordred"])
+    fight(knights["arthur"], knights["red_knight"])
+
+    return {
+        knight.name: knight.hp
+        for knight in knights.values()
+    }

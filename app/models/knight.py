@@ -40,8 +40,10 @@ class Knight:
         self.protection = total_protection
 
     def take_damage(self, opponent_power: int) -> None:
-        damage = max(0, opponent_power - self.protection)
-        self.hp = max(0, self.hp - damage)
+        damage = opponent_power - self.protection
+        self.hp -= damage
+        if self.hp < 0:
+            self.hp = 0
 
     @classmethod
     def from_dict(cls, data: dict) -> Knight:
