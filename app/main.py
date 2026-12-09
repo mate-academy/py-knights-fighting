@@ -16,6 +16,3 @@ KNIGHTS = {
 
 def battle(knights_config: dict) -> dict:
     return BattleAct.battle(knights_config)
-
-
-print(battle(KNIGHTS))
