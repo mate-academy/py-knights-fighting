@@ -21,17 +21,12 @@ class BattleAct:
         # -------------------------------------------------------------------------------
         # BATTLE:
 
-        # 1 Lancelot vs Mordred:
-        FightActions.start_versus(knights["lancelot"], knights["mordred"])
-
-        # check if someone fell in the last battle
-        FightActions.who_fell_check(knights["lancelot"], knights["mordred"])
-
-        # 2 Arthur vs Red Knight:
-        FightActions.start_versus(knights["arthur"], knights["red_knight"])
-
-        # check if someone fell in the last battle
-        FightActions.who_fell_check(knights["arthur"], knights["red_knight"])
+        for pair in [
+            [knights["lancelot"], knights["mordred"]],
+            [knights["arthur"], knights["red_knight"]]
+        ]:
+            FightActions.start_versus(pair[0], pair[1])
+            FightActions.who_fell_check(pair[0], pair[1])
 
         # Return battle results:
         return {
