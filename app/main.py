@@ -1,5 +1,5 @@
 from app.knights_fighting.preparation import Knight
-from app.knights_fighting.knights_battle import knights_battle
+from app.knights_fighting.battle import knights_battle
 
 
 KNIGHTS = {
