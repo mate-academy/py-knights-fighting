@@ -24,14 +24,6 @@ class Knight:
         self.power += self.weapon["power"]
 
     def apply_potion_if_exists(self) -> None:
-        # if self.potion is not None:
-        #     if "power" in self.potion["effect"]:
-        #         self.power += self.potion["effect"]["power"]
-        #     if "protection" in self.potion["effect"]:
-        #         self.protection += self.potion["effect"]["protection"]
-        #     if "hp" in self.potion["effect"]:
-        #         self.hp += self.potion["effect"]["hp"]
-
         if self.potion is not None:
             for key, value in self.potion["effect"].items():
                 setattr(self, key, getattr(self, key) + value)

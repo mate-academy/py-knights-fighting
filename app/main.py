@@ -104,6 +104,3 @@ def battle(knights_config: dict) -> dict:
     knights_battle(knights["arthur"], knights["red_knight"])
 
     return {person.name: person.hp for person in knights.values()}
-
-
-print(battle(KNIGHTS))
