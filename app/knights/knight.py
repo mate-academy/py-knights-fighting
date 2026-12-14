@@ -37,11 +37,15 @@ class Knight:
             return
         for stat, change in potion["effect"].items():
             setattr(self, stat, getattr(self, stat) + change)
+        self._clamp_hp()
 
     def take_hit(self, opponent_power: int) -> None:
         self.hp -= opponent_power - self.protection
+        self._clamp_hp()
+
+    def _clamp_hp(self) -> None:
         self.hp = max(self.hp, 0)
 
     @property
     def is_defeated(self) -> bool:
-        return self.hp == 0
+        return self.hp <= 0
