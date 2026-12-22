@@ -12,8 +12,8 @@ class Weapon(TypedDict):
 
 
 class PotionEffect(TypedDict):
-    hp: int
-    power: int
+    hp: NotRequired[int]
+    power: NotRequired[int]
     protection: NotRequired[int]
 
 
@@ -69,7 +69,7 @@ class Knight:
 
         return None
 
-    def attack(self, opponent: Knight) -> None:
+    def attack(self, opponent: "Knight") -> None:
         opponent.hp -= self.power - opponent.protection
         if opponent.hp <= 0:
             opponent.hp = 0

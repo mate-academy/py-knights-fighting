@@ -90,20 +90,24 @@ KNIGHTS: dict[str, KnightConfig] = {
 
 
 def battle(knights_config: dict[str, KnightConfig]) -> dict[str, int]:
-    lancelot = Knight(knights_config["lancelot"])
-    arthur = Knight(knights_config["arthur"])
-    mordred = Knight(knights_config["mordred"])
-    red_knight = Knight(knights_config["red_knight"])
+    knights = {
+        name: Knight(config)
+        for name, config in knights_config.items()
+    }
 
-    Arena.battle(lancelot, mordred)
-    Arena.battle(arthur, red_knight)
+    battle_pairs = [
+        (knights["lancelot"], knights["mordred"]),
+        (knights["arthur"], knights["red_knight"]),
+    ]
+
+    for knight_a, knight_b in battle_pairs:
+        Arena.battle(knight_a, knight_b)
 
     return {
-        lancelot.name: lancelot.hp,
-        arthur.name: arthur.hp,
-        mordred.name: mordred.hp,
-        red_knight.name: red_knight.hp,
+        knight.name: knight.hp
+        for knight in knights.values()
     }
+
 
 
 print(battle(KNIGHTS))
