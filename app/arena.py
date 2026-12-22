@@ -4,5 +4,10 @@ from app.knight import Knight
 class Arena:
     @staticmethod
     def battle(knight_a: Knight, knight_b: Knight) -> None:
-        knight_a.attack(knight_b)
-        knight_b.attack(knight_a)
+        attacks = [
+            (knight_a, knight_b),
+            (knight_b, knight_a),
+        ]
+
+        for attacker, target in attacks:
+            attacker.attack(target)

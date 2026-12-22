@@ -109,5 +109,5 @@ def battle(knights_config: dict[str, KnightConfig]) -> dict[str, int]:
     }
 
 
-
-print(battle(KNIGHTS))
+if __name__ == "__main__":
+    print(battle(KNIGHTS))
