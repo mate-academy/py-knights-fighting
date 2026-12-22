@@ -13,7 +13,8 @@ class Knight:
 
     @classmethod
     def from_config(cls, config: dict) -> "Knight":
-        protection = sum(item["protection"] for item in config["armour"])
+        armour = config.get("armour") or []
+        protection = sum(item["protection"] for item in armour)
         power = config["power"] + config["weapon"]["power"]
         hp = config["hp"]
 
