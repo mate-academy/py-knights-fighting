@@ -44,5 +44,6 @@ class Knight:
         self.drink_potion()
 
     def take_hit(self, enemy: Knight) -> None:
-        damage = max(enemy.power - self.protection, 0)
-        self.hp = max(self.hp - damage, 0)
+        self.hp -= enemy.power - self.protection
+        if self.hp <= 0:
+            self.hp = 0
