@@ -1,12 +1,12 @@
 class Knight:
     def __init__(
-            self,
-            name: str,
-            hp: int,
-            power: int,
-            armour: list,
-            weapon: dict,
-            potion: dict | None
+        self,
+        name: str,
+        hp: int,
+        power: int,
+        armour: list[dict],
+        weapon: dict,
+        potion: dict | None,
     ) -> None:
         self.name = name
         self.hp = hp
@@ -17,14 +17,17 @@ class Knight:
 
     @staticmethod
     def prepare_for_battle(knight: "Knight") -> dict[str, int]:
-        protection = sum(part["protection"] for part in knight.armour)
+        armour_parts = knight.armour or []
+        protection = sum(part["protection"] for part in armour_parts)
         power = knight.power + knight.weapon["power"]
         hp = knight.hp
+
         if knight.potion is not None:
-            effect = knight.potion["effect"]
+            effect = knight.potion.get("effect") or {}
             hp += effect.get("hp", 0)
             power += effect.get("power", 0)
             protection += effect.get("protection", 0)
+
         return {
             "hp": hp,
             "power": power,
