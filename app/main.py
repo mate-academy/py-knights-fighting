@@ -1,6 +1,5 @@
 from typing import Any
 
-from app.config import KNIGHTS
 from app.models.knight import Knight
 from app.services.combat import fight
 from app.services.preparation import prepare_knight
@@ -19,7 +18,3 @@ def battle(knights_config: dict[str, dict[str, Any]]) -> dict[str, int]:
         knight.name: knight.hp
         for knight in knights.values()
     }
-
-
-if __name__ == "__main__":
-    print(battle(KNIGHTS))
