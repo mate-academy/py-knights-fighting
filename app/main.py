@@ -1,4 +1,3 @@
-from app.config import KNIGHTS
 from app.knight import fight_pair, prepare_knight
 
 
@@ -15,6 +14,3 @@ def battle(knights_config: dict) -> dict:
         knight["name"]: knight["hp"]
         for knight in knights_config.values()
     }
-
-
-print(battle(KNIGHTS))
