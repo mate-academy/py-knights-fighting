@@ -1,19 +1,19 @@
 from app.config import KNIGHTS
-from app.knight import fight, prepare_knight
+from app.knight import fight_pair, prepare_knight
 
 
-def battle(knights_config: list) -> dict:
-    for knight in knights_config:
+def battle(knights_config: dict) -> dict:
+    for knight in knights_config.values():
         prepare_knight(knight)
-    while sum(knight["hp"] > 0 for knight in knights_config) > 1:
-        for attacker in knights_config:
-            if attacker["hp"] <= 0:
-                continue
-            for defender in knights_config:
-                if defender is not attacker and defender["hp"] > 0:
-                    fight(attacker, defender)
+    fight_pair(
+        knights_config["lancelot"], knights_config["mordred"]
+    )
+    fight_pair(
+        knights_config["arthur"], knights_config["red_knight"]
+    )
     return {
-        knight["name"]: knight["hp"] for knight in knights_config
+        knight["name"]: knight["hp"]
+        for knight in knights_config.values()
     }
 
 
