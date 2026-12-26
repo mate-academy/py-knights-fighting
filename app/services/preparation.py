@@ -6,7 +6,7 @@ from app.models.knight import Knight
 def prepare_knight(knight_config: dict[str, Any]) -> Knight:
     protection = sum(
         armour["protection"]
-        for armour in knight_config["armour"]
+        for armour in knight_config.get("armour", [])
     )
 
     power = knight_config["power"]
