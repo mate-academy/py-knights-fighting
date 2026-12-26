@@ -1,46 +1,47 @@
-KNIGHTS = [
-    {
-        "name": "lancelot",
+KNIGHTS = {
+    "lancelot": {
+        "name": "Lancelot",
         "power": 35,
         "hp": 100,
         "armour": [],
-        "weapon": {"name": "Metal Sword", "attack": 50},
+        "weapon": {"name": "Metal Sword", "power": 50},
         "potion": None,
     },
-    {
-        "name": "arthur",
+    "arthur": {
+        "name": "Arthur",
         "power": 45,
         "hp": 75,
         "armour": [
-            {"name": "helmet", "defence": 15},
-            {"name": "breastplate", "defence": 20},
-            {"name": "boots", "defence": 10},
+            {"part": "helmet", "protection": 15},
+            {"part": "breastplate", "protection": 20},
+            {"part": "boots", "protection": 10},
         ],
-        "weapon": {"name": "Two-handed Sword", "attack": 55},
+        "weapon": {"name": "Two-handed Sword", "power": 55},
         "potion": None,
     },
-    {
-        "name": "mordred",
+    "mordred": {
+        "name": "Mordred",
         "power": 30,
         "hp": 90,
         "armour": [
-            {"name": "breastplate", "defence": 15},
-            {"name": "boots", "defence": 10},
+            {"part": "breastplate", "protection": 15},
+            {"part": "boots", "protection": 10},
         ],
-        "weapon": {"name": "Poisoned Sword", "attack": 60},
+        "weapon": {"name": "Poisoned Sword", "power": 60},
         "potion": {
             "name": "Berserk",
-            "power": 15,
-            "hp": -5,
-            "defence": 10,
+            "effect": {"power": 15, "hp": -5, "protection": 10},
         },
     },
-    {
-        "name": "red_knight",
+    "red_knight": {
+        "name": "Red Knight",
         "power": 40,
         "hp": 70,
-        "armour": [{"name": "breastplate", "defence": 25}],
-        "weapon": {"name": "Sword", "attack": 45},
-        "potion": {"name": "Blessing", "hp": 10, "power": 5},
+        "armour": [{"part": "breastplate", "protection": 25}],
+        "weapon": {"name": "Sword", "power": 45},
+        "potion": {
+            "name": "Blessing",
+            "effect": {"hp": 10, "power": 5},
+        },
     },
-]
+}
