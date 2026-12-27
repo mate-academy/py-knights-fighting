@@ -109,7 +109,7 @@ KNIGHTS = {
         "magic": {
             "name": "fireball",
             "effect": {
-                "power": +20,
+                "power": +19,
                 "hp": +0,
                 "protection": +0,
             }
