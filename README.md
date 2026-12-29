@@ -87,10 +87,10 @@ this knight is defeated - and his `hp` must be equal to `0`.
 
 ## Task
 So up to this moment, you will have `KNIGHTS` config with parameters
-of 4 knights in Kingdom: `Lancelot`, `Arthur`, `Mordred` and `Red Knight`.
+of 4 knights in Kingdom: `ser_lancelot.py`, `ser_arthur.py`, `ser_mordred.py` and `Red Knight`.
 
-It is already chosen, that `Lancelot` is battling versus `Mordred` and
-`Arthur` versus `Red Knight`.
+It is already chosen, that `ser_lancelot.py` is battling versus `ser_mordred.py` and
+`ser_arthur.py` versus `Red Knight`.
 
 In the code (`app/main.py`) you already have everything ready for calculation the result of the battle.
 (All tests are passing, if you run `pytest`).

@@ -1,4 +1,4 @@
-def Lanc(lancelot):
+def Lancelot(lancelot):
     lancelot["protection"] = 0
     for a in lancelot["armour"]:
         lancelot["protection"] += a["protection"]

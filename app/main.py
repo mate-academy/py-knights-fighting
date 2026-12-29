@@ -1,4 +1,4 @@
-from knight import Arthur, Lancelot, Mordred, Red_knight
+from knight import ser_arthur, ser_lancelot, ser_mordred, ser_red_knight
 
 
 KNIGHTS = {
@@ -91,10 +91,10 @@ KNIGHTS = {
 
 def battle(knights_config: dict) -> dict:
     # BATTLE PREPARATIONS:
-    lancelot = Lancelot.Lanc(knights_config["lancelot"])
-    arthur = Arthur.Art(knights_config["arthur"])
-    mordred = Mordred.Mord(knights_config["mordred"])
-    red_knight = Red_knight.Red_knight(knights_config["red_knight"])
+    lancelot = ser_lancelot.Lancelot(knights_config["lancelot"])
+    arthur = ser_arthur.Arthur(knights_config["arthur"])
+    mordred = ser_mordred.Mordred(knights_config["mordred"])
+    red_knight = ser_red_knight.Red_knight(knights_config["red_knight"])
     # -------------------------------------------------------------------------------
     # BATTLE:
 

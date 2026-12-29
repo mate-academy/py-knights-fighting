@@ -1,4 +1,4 @@
-def Art(arthur):
+def Arthur(arthur):
     arthur["protection"] = 0
     for a in arthur["armour"]:
         arthur["protection"] += a["protection"]

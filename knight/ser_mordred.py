@@ -1,4 +1,4 @@
-def Mord(mordred):
+def Mordred(mordred):
     mordred["protection"] = 0
     for a in mordred["armour"]:
         mordred["protection"] += a["protection"]
