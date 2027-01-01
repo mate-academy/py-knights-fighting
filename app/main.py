@@ -32,18 +32,14 @@ def battle(knights: dict) -> dict:
 
     knights = KnightsDeserializer.deserialize(knights)
 
+    lancelot = knights["lancelot"]
+    mordred = knights["mordred"]
+    arthur = knights["arthur"]
+    red_knight = knights["red_knight"]
+
     # BATTLE PREPARATIONS:
-    # lancelot
-    lancelot = get_ready(knights["lancelot"])
-
-    # arthur
-    arthur = get_ready(knights["arthur"])
-
-    # mordred
-    mordred = get_ready(knights["mordred"])
-
-    # red_knight
-    red_knight = get_ready(knights["red_knight"])
+    for knight in [lancelot, mordred, arthur, red_knight]:
+        get_ready(knight)
 
     # -------------------------------------------------------------------------------
     # BATTLE:

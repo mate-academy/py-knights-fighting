@@ -11,8 +11,8 @@ class KnightsDeserializer:
         effect = None
         if potion["effect"] is not None:
             effect = Effect(
-                potion["effect"]["hp"],
-                potion["effect"]["power"],
+                potion["effect"].get("hp"),
+                potion["effect"].get("power"),
                 potion["effect"].get("protection"))
 
         return Potion(
