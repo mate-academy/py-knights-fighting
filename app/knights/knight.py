@@ -29,6 +29,6 @@ class Knight:
     def apply_potion(self) -> None:
         if self.potion is not None:
             if self.potion.effect is not None:
-                self.power += self.potion.effect.power
+                self.power += self.potion.effect.power  or 0
                 self.protection += self.potion.effect.protection or 0
-                self.hp += self.potion.effect.hp
+                self.hp += self.potion.effect.hp  or 0
