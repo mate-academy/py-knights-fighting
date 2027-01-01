@@ -1,9 +1,9 @@
 class Effect:
 
     def __init__(self,
-                 hp: int,
-                 power: int,
-                 protection: int | None = None) -> None:
+                 hp: int | None = 0,
+                 power: int | None = 0,
+                 protection: int | None = 0) -> None:
         self.hp = hp
         self.power = power
         self.protection = protection
